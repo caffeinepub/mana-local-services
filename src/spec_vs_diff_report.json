@@ -1,0 +1,93 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T11:04:56.328Z",
+  "summary": "Core routing, Internet Identity integration hooks, React Query data hooks/mutations, worker cards/contact actions, and a Motoko backend actor with models for categories/workers/bookings/reviews were added. However, the backend/frontend data model for workers and reviews does not fully match the requested spec (price range, optional profile photo, and review linkage to bookings/completion). Some extra features/UI (user profile setup, footer branding) appear that were not explicitly requested.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Backend stores worker profiles with fields: name, phone number, service type, area, and price range; and an optional profile photo URL/path.",
+      "reason": "The added backend WorkerProfile type includes `hourlyRate` but does not show a `priceRange` field, and does not include any optional profile photo URL/path field.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Backend supports submitting a review (1–5 stars + optional text) tied to a booking and worker, only after booking is marked completed.",
+      "reason": "The CreateReviewRequest type and createReview mutation include `workerId`, `rating`, and `comment` only—no booking identifier is present to tie the review to a booking, and the request shape does not allow enforcing \"only after booking is completed\" based on booking id.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/mutations/useReview.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "End-user \"UserProfile\" creation flow with mandatory profile setup dialog (name) and related backend APIs.",
+      "reason": "The BuildRequest focuses on service marketplace flow, worker profiles, bookings, and reviews; it does not request a separate user-profile model or a required onboarding dialog to collect the user's name.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/hooks/mutations/useUserProfile.ts",
+        "frontend/src/hooks/queries/useUserProfile.ts",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Footer branding/link to caffeine.ai including a heart symbol.",
+      "reason": "Not requested in requirements; additionally introduces extra user-facing content outside the specified screens.",
+      "evidence": [
+        "frontend/src/components/layout/AppLayout.tsx"
+      ]
+    },
+    {
+      "description": "Admin-token-based access control initialization via a secret URL parameter.",
+      "reason": "The BuildRequest does not request an admin-token mechanism or secret URL parameter initialization logic; it only constrains backend to a single Motoko actor and specifies Internet Identity for auth.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/AuthActionGate.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/auth/UserStatusBadge.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/components/reviews/StarRatingInput.tsx",
+    "frontend/src/components/workers/WorkerCard.tsx",
+    "frontend/src/components/workers/WorkerContactActions.tsx",
+    "frontend/src/components/workers/WorkerProfileForm.tsx",
+    "frontend/src/hooks/mutations/useBooking.ts",
+    "frontend/src/hooks/mutations/useReview.ts",
+    "frontend/src/hooks/mutations/useUserProfile.ts",
+    "frontend/src/hooks/mutations/useWorkerProfile.ts",
+    "frontend/src/hooks/queries/useBooking.ts",
+    "frontend/src/hooks/queries/useReviews.ts",
+    "frontend/src/hooks/queries/useUserProfile.ts",
+    "frontend/src/hooks/queries/useWorkers.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/BookingConfirmationPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LoginPage.tsx",
+    "frontend/src/pages/MyWorkerProfilePage.tsx",
+    "frontend/src/pages/RatingReviewPage.tsx",
+    "frontend/src/pages/SplashPage.tsx",
+    "frontend/src/pages/WorkerProfilePage.tsx",
+    "frontend/src/pages/WorkersListPage.tsx",
+    "frontend/src/utils/phoneLinks.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-the-core-navigation-and-screens-for-the-mana-local-services-user-flow-splash-login-home-service-categories-workers-list-filtered-by-selected-service-worker-profile-booking-confirmation-and-rating-review",
+      "featureTitle": "Implement the core navigation and screens for the Mana Local Services user flow: Splash, Login, Home (service categories), Workers List (filtered by selected service), Worker Profile, Booking Confirmation, and Rating & Review.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/components/reviews/StarRatingInput.tsx",
+        "frontend/src/components/workers/WorkerCard.tsx",
+        "frontend/src/pages/BookingConfirmationPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/RatingReviewPage.tsx",
+        "frontend/src/pages/SplashPage.tsx",
+        "frontend/src/pages/WorkerProfilePage.tsx",
+        "frontend/src/pages/WorkersListPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-replace-the-requested-phone-number-otp-login-with-internet-identity-login-and-ensure-authenticated-users-can-access-booking-and-review-actions",
+      "featureTitle": "Replace the requested phone-number OTP login with Internet Identity login and ensure authenticated users can access booking and review actions.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/AuthActionGate.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/components/auth/UserStatusBadge.tsx",
+        "frontend/src/pages/LoginPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-backend-data-models-and-apis-to-support-service-categories-worker-profiles-bookings-and-reviews-and-wire-the-frontend-to-these-apis-using-react-query",
+      "featureTitle": "Create backend data models and APIs to support: service categories, worker profiles, bookings, and reviews; and wire the frontend to these APIs using React Query.",
+      "files": [
+        "frontend/src/hooks/queries/useBooking.ts",
+        "frontend/src/hooks/queries/useWorkers.ts",
+        "frontend/src/pages/BookingConfirmationPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/RatingReviewPage.tsx",
+        "frontend/src/pages/WorkerProfilePage.tsx",
+        "frontend/src/pages/WorkersListPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-worker-self-service-profile-creation-editing-for-authenticated-users-so-workers-can-add-update-name-phone-number-service-type-area-and-price-range",
+      "featureTitle": "Implement worker self-service profile creation/editing for authenticated users so workers can add/update: name, phone number, service type, area, and price range.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/workers/WorkerProfileForm.tsx",
+        "frontend/src/pages/MyWorkerProfilePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-contact-actions-on-the-worker-profile-screen-call-and-whatsapp-using-standard-deep-links-derived-from-the-worker-phone-number",
+      "featureTitle": "Implement contact actions on the Worker Profile screen: Call and WhatsApp, using standard deep links derived from the worker phone number.",
+      "files": [
+        "frontend/src/components/workers/WorkerContactActions.tsx",
+        "frontend/src/pages/WorkerProfilePage.tsx",
+        "frontend/src/utils/phoneLinks.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-consistent-simple-clean-light-visual-theme-optimized-for-all-ages-with-large-tap-targets-and-clear-typography-across-all-screens",
+      "featureTitle": "Apply a consistent, simple, clean light visual theme optimized for all ages with large tap targets and clear typography across all screens.",
+      "files": [
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/components/workers/WorkerProfileForm.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/LoginPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-static-image-assets-generated-for-the-app-icon-and-category-icons-and-render-them-in-the-splash-screen-and-home-category-tiles-from-frontend-public-assets-generated",
+      "featureTitle": "Add static image assets (generated) for the app icon and category icons and render them in the Splash screen and Home category tiles from frontend/public/assets/generated.",
+      "files": [
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/SplashPage.tsx",
+        "frontend/src/pages/WorkerProfilePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

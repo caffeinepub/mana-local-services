@@ -1,0 +1,182 @@
+{
+  "kind": "build_request",
+  "title": "Mana Local Services: Local home services marketplace (web app on Internet Computer)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement the core navigation and screens for the Mana Local Services user flow: Splash, Login, Home (service categories), Workers List (filtered by selected service), Worker Profile, Booking Confirmation, and Rating & Review.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "user-1"
+        ],
+        "quotes": [
+          "User Flow:\n1. Splash screen with app name and icon\n2. Login screen using mobile number and OTP\n3. Home screen showing service categories as icons (Electrician, Plumber, AC Repair, Carpenter, Painter)\n4. Workers list screen showing nearby workers based on selected service\n   - Show worker name, rating, service type, and location\n5. Worker profile screen\n   - Profile photo\n   - Name\n   - Service type\n   - Rating and reviews\n   - Call button\n   - WhatsApp button\n6. Booking confirmation screen\n7. Rating and review screen after service completion"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can navigate from Splash -> Login -> Home -> Workers List -> Worker Profile -> Booking Confirmation -> Rating & Review without dead ends.",
+        "Home displays the five categories as icon-based tiles: Electrician, Plumber, AC Repair, Carpenter, Painter.",
+        "Workers List shows worker name, average rating, service type, and area/location text for each worker.",
+        "Worker Profile shows profile photo (or placeholder), name, service type, rating summary, reviews list, and contact actions.",
+        "Booking Confirmation screen is reachable from Worker Profile and shows a summary of the request (selected worker + service category + area).",
+        "Rating & Review screen is reachable for a completed booking and allows submitting 1–5 stars plus an optional text review."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Replace the requested phone-number OTP login with Internet Identity login and ensure authenticated users can access booking and review actions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "user-1"
+        ],
+        "quotes": [
+          "Login screen using mobile number and OTP",
+          "Backend:\n- Firebase for authentication and database\n- Phone number OTP login"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Login screen provides an Internet Identity sign-in flow.",
+        "Unauthenticated users can browse categories and workers, but are prompted to sign in when attempting to create a booking or submit a review.",
+        "After signing in, the UI reflects the signed-in state (e.g., shows user principal or a simple 'Signed in' indicator and a sign-out action)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create backend data models and APIs to support: service categories, worker profiles, bookings, and reviews; and wire the frontend to these APIs using React Query.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "user-1"
+        ],
+        "quotes": [
+          "Worker Features:\n- Worker profile with name, phone number, service type, area, and price range\n- Rating system (1 to 5 stars)",
+          "Workers list screen showing nearby workers based on selected service",
+          "Booking confirmation screen",
+          "Rating and review screen after service completion"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores worker profiles with fields: name, phone number, service type, area, and price range; and an optional profile photo URL/path.",
+        "Backend supports listing workers by service type and optional area filter.",
+        "Backend supports creating a booking for a selected worker by an authenticated user and returning a booking identifier.",
+        "Backend supports submitting a review (1–5 stars + optional text) tied to a booking and worker, only after booking is marked completed.",
+        "Workers List and Worker Profile show computed average rating based on stored reviews.",
+        "Frontend uses React Query for fetching worker lists, worker detail, bookings, and reviews, with loading and error states."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement worker self-service profile creation/editing for authenticated users so workers can add/update: name, phone number, service type, area, and price range.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "user-1"
+        ],
+        "quotes": [
+          "Worker Features:\n- Worker profile with name, phone number, service type, area, and price range"
+        ]
+      },
+      "acceptanceCriteria": [
+        "An authenticated user can create a worker profile for their identity (principal).",
+        "An authenticated user can update their own worker profile fields.",
+        "A user cannot edit another worker’s profile.",
+        "Newly created/updated worker profiles appear in the appropriate Workers List filters."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement contact actions on the Worker Profile screen: Call and WhatsApp, using standard deep links derived from the worker phone number.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "user-1"
+        ],
+        "quotes": [
+          "Call button\n- WhatsApp button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Call button uses a tel: link constructed from the worker phone number.",
+        "WhatsApp button uses a wa.me (or https://api.whatsapp.com/send?phone=) link constructed from the worker phone number.",
+        "If phone number is missing/invalid, the buttons are disabled and an English helper message is shown."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Apply a consistent, simple, clean light visual theme optimized for all ages with large tap targets and clear typography across all screens.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "user-1"
+        ],
+        "quotes": [
+          "Design Style:\n- Simple, clean, and user-friendly\n- Light color theme\n- Large buttons\n- Easy to use for all age groups"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All screens use a coherent light theme (backgrounds, surfaces, typography, spacing) and consistent component styling.",
+        "Primary actions (e.g., Sign in, Book, Submit review) use large, clearly labeled buttons.",
+        "Text contrast and spacing support readability; forms have clear labels and validation messages in English."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add static image assets (generated) for the app icon and category icons and render them in the Splash screen and Home category tiles from frontend/public/assets/generated.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "user-1"
+        ],
+        "quotes": [
+          "Splash screen with app name and icon",
+          "Home screen showing service categories as icons (Electrician, Plumber, AC Repair, Carpenter, Painter)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist in frontend/public/assets/generated and are referenced directly by the frontend (no backend image routing).",
+        "Splash screen displays the app icon and the text 'Mana Local Services'.",
+        "Each category tile displays the correct corresponding icon."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must be implemented as a single Motoko actor (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT; compose them instead.",
+    "User-facing text must be in English.",
+    "Do not use Firebase (not supported in this environment).",
+    "Do not implement phone-number OTP authentication; use Internet Identity instead.",
+    "Do not use GPS/maps/geolocation; represent 'nearby' using an area/locality text field and filtering."
+  ],
+  "nonGoals": [
+    "Building a native Android app package (APK) or using Android-specific frameworks.",
+    "Integrating external third-party auth providers beyond Internet Identity.",
+    "Real-time features (WebSockets/live location tracking).",
+    "Payments or escrow.",
+    "External database usage (including Firebase)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "App icon, flat minimal house + wrench mark, light theme (mana-app-icon.dim_512x512.png)",
+      "Category icon, electrician (category-electrician.dim_256x256.png)",
+      "Category icon, plumber (category-plumber.dim_256x256.png)",
+      "Category icon, AC repair (category-ac-repair.dim_256x256.png)",
+      "Category icon, carpenter (category-carpenter.dim_256x256.png)",
+      "Category icon, painter (category-painter.dim_256x256.png)",
+      "Profile placeholder avatar, simple silhouette (profile-placeholder.dim_512x512.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

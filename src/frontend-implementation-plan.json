@@ -1,0 +1,301 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Mana Local Services (Frontend): Local services marketplace user flow",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement the core navigation and screens for the end-to-end user flow (Splash, Login, Home, Workers List, Worker Profile, Booking Confirmation, Rating & Review).",
+      "acceptanceCriteria": [
+        "User can navigate from Splash -> Login -> Home -> Workers List -> Worker Profile -> Booking Confirmation -> Rating & Review without dead ends.",
+        "Home displays the five categories as icon-based tiles: Electrician, Plumber, AC Repair, Carpenter, Painter.",
+        "Workers List shows worker name, average rating, service type, and area/location text for each worker.",
+        "Worker Profile shows profile photo (or placeholder), name, service type, rating summary, reviews list, and contact actions.",
+        "Booking Confirmation screen is reachable from Worker Profile and shows a summary of the request (selected worker + service category + area).",
+        "Rating & Review screen is reachable for a completed booking and allows submitting 1–5 stars plus an optional text review."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app router and top-level navigation wiring for Splash, Login, Home, Workers List, Worker Profile, Booking Confirmation, and Rating & Review screens, ensuring there are no orphan screens and forward/back navigation works."
+        },
+        {
+          "path": "frontend/src/routes.ts",
+          "operation": "create",
+          "description": "Define route path constants and typed helpers for building navigation URLs (e.g., serviceType, workerId, bookingId, optional area)."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a simple shared layout (light surfaces, readable typography, large tap targets) used by all screens to keep navigation consistent."
+        },
+        {
+          "path": "frontend/src/pages/SplashPage.tsx",
+          "operation": "create",
+          "description": "Implement Splash screen that shows app icon + name and forwards the user to the next appropriate screen (e.g., Home if already signed in, otherwise Login)."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Implement Home screen with the five service categories as icon tiles that navigate to Workers List filtered by selected category; also include simple area/locality filter input to support 'nearby' via text filtering."
+        },
+        {
+          "path": "frontend/src/pages/WorkersListPage.tsx",
+          "operation": "create",
+          "description": "Implement Workers List screen that fetches workers (React Query) and filters by selected service type and optional area; render each worker with name, computed average rating, service type, and area text, and allow navigation to Worker Profile."
+        },
+        {
+          "path": "frontend/src/pages/WorkerProfilePage.tsx",
+          "operation": "create",
+          "description": "Implement Worker Profile screen that fetches worker details + reviews (React Query), renders profile photo (or placeholder), rating summary, reviews list, and provides navigation to Booking Confirmation."
+        },
+        {
+          "path": "frontend/src/pages/BookingConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Implement Booking Confirmation screen that shows a summary (selected worker + service category + area) and collects required booking fields (date, time, duration) before triggering booking creation; include a clear route forward to Rating & Review (enabled when booking becomes completed)."
+        },
+        {
+          "path": "frontend/src/pages/RatingReviewPage.tsx",
+          "operation": "create",
+          "description": "Implement Rating & Review screen for a booking: fetch booking + related worker, check completion status, and (when completed) allow selecting 1–5 stars and optional text then submit review; show loading/error states."
+        },
+        {
+          "path": "frontend/src/components/workers/WorkerCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable worker card UI used by Workers List (and anywhere else needed) to standardize the display of name, service type, area, and rating."
+        },
+        {
+          "path": "frontend/src/components/reviews/StarRatingInput.tsx",
+          "operation": "create",
+          "description": "Create a reusable star rating input (1–5) component suitable for large tap targets and accessibility."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Use Internet Identity login and gate booking/review actions for authenticated users while allowing anonymous browsing of categories and workers.",
+      "acceptanceCriteria": [
+        "Login screen provides an Internet Identity sign-in flow.",
+        "Unauthenticated users can browse categories and workers, but are prompted to sign in when attempting to create a booking or submit a review.",
+        "After signing in, the UI reflects the signed-in state (e.g., shows user principal or a simple 'Signed in' indicator and a sign-out action)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "create",
+          "description": "Implement a Login screen using Internet Identity via the existing authentication hook/context; include a clear sign-in button and signed-in indicator. Use the selected 'authorization' component guidance for frontend authentication flow. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AuthActionGate.tsx",
+          "operation": "create",
+          "description": "Create a small wrapper/utility that allows browsing when anonymous, but intercepts protected actions (create booking, submit review, create/edit worker profile) and prompts the user to sign in using Internet Identity. Use the selected 'authorization' component guidance for gating actions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/UserStatusBadge.tsx",
+          "operation": "create",
+          "description": "Add a compact signed-in state indicator (prefer showing user profile name when available, otherwise a simple 'Signed in' indicator) and a sign-out action; integrate with React Query cache clearing on logout per selected 'authorization' component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Prompt the user (first login only) to set a display name stored via getCallerUserProfile/saveCallerUserProfile, and prevent the 'profile setup modal flash' by following the selected 'authorization' component React Query guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire LoginPage into routing; add top-level placement for UserStatusBadge and ProfileSetupDialog so sign-in status is visible across screens and profile setup can occur after successful Internet Identity login. Verify the selected 'authorization' component usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Wire the frontend to backend capabilities for categories, workers, bookings, and reviews using React Query with loading and error states.",
+      "acceptanceCriteria": [
+        "Backend stores worker profiles with fields: name, phone number, service type, area, and price range; and an optional profile photo URL/path.",
+        "Backend supports listing workers by service type and optional area filter.",
+        "Backend supports creating a booking for a selected worker by an authenticated user and returning a booking identifier.",
+        "Backend supports submitting a review (1–5 stars + optional text) tied to a booking and worker, only after booking is marked completed.",
+        "Workers List and Worker Profile show computed average rating based on stored reviews.",
+        "Frontend uses React Query for fetching worker lists, worker detail, bookings, and reviews, with loading and error states."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/queries/useServiceCategories.ts",
+          "operation": "create",
+          "description": "Add a React Query hook to fetch service categories via the actor returned by the existing useActor hook, including error handling for authorization and general failures."
+        },
+        {
+          "path": "frontend/src/hooks/queries/useWorkers.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to fetch all workers and compute client-side filtering by serviceType and area text (no GPS), plus a helper to compute average rating per worker from fetched reviews."
+        },
+        {
+          "path": "frontend/src/hooks/queries/useWorkerDetail.ts",
+          "operation": "create",
+          "description": "Add React Query hook(s) for worker detail and worker reviews; expose derived data needed by Worker Profile (average rating, review list)."
+        },
+        {
+          "path": "frontend/src/hooks/queries/useBooking.ts",
+          "operation": "create",
+          "description": "Add React Query hook(s) to fetch a booking by id and to list the current user's bookings when needed for navigation to review actions."
+        },
+        {
+          "path": "frontend/src/hooks/mutations/useCreateBooking.ts",
+          "operation": "create",
+          "description": "Add a React Query mutation hook to create a booking; on success, invalidate relevant queries and navigate to Booking Confirmation state tied to the created booking id."
+        },
+        {
+          "path": "frontend/src/hooks/mutations/useCreateReview.ts",
+          "operation": "create",
+          "description": "Add a React Query mutation hook to create a review; on success, invalidate worker reviews/ratings and show a clear success state on the Rating & Review screen."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Use React Query categories hook and show loading/error states; fall back gracefully if backend categories are empty while still showing the five required category tiles."
+        },
+        {
+          "path": "frontend/src/pages/WorkersListPage.tsx",
+          "operation": "modify",
+          "description": "Use React Query worker + review data and show loading/error states; compute and render average ratings per worker."
+        },
+        {
+          "path": "frontend/src/pages/WorkerProfilePage.tsx",
+          "operation": "modify",
+          "description": "Use React Query worker detail + reviews, display loading/error states, and render computed rating summary from stored reviews."
+        },
+        {
+          "path": "frontend/src/pages/BookingConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Use React Query booking mutation and booking query for the created booking id; display loading/error states and ensure the UI includes the required summary fields."
+        },
+        {
+          "path": "frontend/src/pages/RatingReviewPage.tsx",
+          "operation": "modify",
+          "description": "Use React Query booking + review mutation, enforce the 'completed booking' gating in the UI, and show loading/error/success states in English."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement worker self-service profile creation/editing for authenticated users (create/update own profile only).",
+      "acceptanceCriteria": [
+        "An authenticated user can create a worker profile for their identity (principal).",
+        "An authenticated user can update their own worker profile fields.",
+        "A user cannot edit another worker’s profile.",
+        "Newly created/updated worker profiles appear in the appropriate Workers List filters."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MyWorkerProfilePage.tsx",
+          "operation": "create",
+          "description": "Create a 'My Worker Profile' screen for authenticated users with a form for name, phone, service type, area, and hourly rate/price range; allow create vs update depending on whether a profile exists for the caller."
+        },
+        {
+          "path": "frontend/src/hooks/queries/useMyWorkerProfile.ts",
+          "operation": "create",
+          "description": "Implement a React Query hook that derives the current user's worker profile by fetching all worker profiles and selecting the one whose owner matches the current Internet Identity principal."
+        },
+        {
+          "path": "frontend/src/hooks/mutations/useUpsertWorkerProfile.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook(s) to create or update the current user's worker profile; on success invalidate worker list/detail queries so updates appear in filters."
+        },
+        {
+          "path": "frontend/src/components/workers/WorkerProfileForm.tsx",
+          "operation": "create",
+          "description": "Create a reusable form component with clear English labels, validation messages, and large inputs/buttons for worker profile create/edit."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire MyWorkerProfilePage into routing and navigation entry points (e.g., a button/link from Home), and guard the screen behind authentication using AuthActionGate."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add Call and WhatsApp contact actions on Worker Profile using deep links derived from worker phone number.",
+      "acceptanceCriteria": [
+        "Call button uses a tel: link constructed from the worker phone number.",
+        "WhatsApp button uses a wa.me (or https://api.whatsapp.com/send?phone=) link constructed from the worker phone number.",
+        "If phone number is missing/invalid, the buttons are disabled and an English helper message is shown."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/phoneLinks.ts",
+          "operation": "create",
+          "description": "Add utilities to normalize/validate phone numbers for deep links and to construct tel: and WhatsApp URLs; include an explicit invalid/missing state for disabling buttons with an English helper message."
+        },
+        {
+          "path": "frontend/src/components/workers/WorkerContactActions.tsx",
+          "operation": "create",
+          "description": "Create Call and WhatsApp action buttons that use phoneLinks utilities and display disabled state + helper message when phone is missing/invalid."
+        },
+        {
+          "path": "frontend/src/pages/WorkerProfilePage.tsx",
+          "operation": "modify",
+          "description": "Render WorkerContactActions on the Worker Profile screen and ensure it uses the worker phone field from backend data."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a consistent, simple, clean light theme with large tap targets and clear typography across all screens.",
+      "acceptanceCriteria": [
+        "All screens use a coherent light theme (backgrounds, surfaces, typography, spacing) and consistent component styling.",
+        "Primary actions (e.g., Sign in, Book, Submit review) use large, clearly labeled buttons.",
+        "Text contrast and spacing support readability; forms have clear labels and validation messages in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create the global stylesheet used by main.tsx, applying a light theme baseline (backgrounds, text color, spacing defaults) and ensuring readable typography and comfortable touch sizing across the app."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout spacing and component sizing (large buttons, readable headings) so all pages inherit the same clean light theme structure."
+        },
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the primary sign-in action is prominently styled with a large, clearly labeled button and English helper text for errors."
+        },
+        {
+          "path": "frontend/src/components/workers/WorkerProfileForm.tsx",
+          "operation": "modify",
+          "description": "Add clear labels, inline validation messages in English, and consistent spacing/tap target sizes for form controls."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add and render generated static image assets for app icon and category icons from frontend/public/assets/generated, including a profile placeholder avatar.",
+      "acceptanceCriteria": [
+        "Generated images exist in frontend/public/assets/generated and are referenced directly by the frontend (no backend image routing).",
+        "Splash screen displays the app icon and the text 'Mana Local Services'.",
+        "Each category tile displays the correct corresponding icon."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SplashPage.tsx",
+          "operation": "modify",
+          "description": "Wire the generated app icon into the Splash UI using the exact asset path frontend/public/assets/generated/mana-app-icon.dim_512x512.png and show the text 'Mana Local Services'."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Render category tiles with the correct generated icons using exact asset paths: frontend/public/assets/generated/category-electrician.dim_256x256.png, frontend/public/assets/generated/category-plumber.dim_256x256.png, frontend/public/assets/generated/category-ac-repair.dim_256x256.png, frontend/public/assets/generated/category-carpenter.dim_256x256.png, frontend/public/assets/generated/category-painter.dim_256x256.png."
+        },
+        {
+          "path": "frontend/src/pages/WorkerProfilePage.tsx",
+          "operation": "modify",
+          "description": "Use the generated placeholder avatar when the worker has no photo available, referencing frontend/public/assets/generated/profile-placeholder.dim_512x512.png."
+        }
+      ]
+    }
+  ]
+}
